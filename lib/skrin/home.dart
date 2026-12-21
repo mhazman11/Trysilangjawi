@@ -9,7 +9,6 @@ import '../widgets/tapak_tanah.dart';
 import '../widgets/watak_pengembara.dart';
 import '../widgets/watak_perempuan.dart';
 import 'bab.dart';
-import 'eja.dart';
 import 'papan_markah.dart';
 import 'masuk_cikgu.dart';
 import 'profil.dart';
@@ -224,49 +223,24 @@ class SkrinHome extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 14),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Timbul(
-                      key: const ValueKey('butang_eja_jawi'),
-                      width: 200,
-                      height: 48,
-                      radius: 16,
-                      warna: W.hijauMuda,
-                      onTap: () {
-                        Bunyi.segerak();
-                        pergi(context, const SkrinEja());
-                      },
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const Icon(Icons.extension_rounded, size: 24, color: W.dakwat),
-                          const SizedBox(width: 6),
-                          Text('Eja Jawi', style: Fon.rumi(19, w: FontWeight.w800)),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(width: 22),
-                    Timbul(
-                      key: const ValueKey('butang_cara_bermain'),
-                      width: 200,
-                      height: 48,
-                      radius: 16,
-                      warna: W.kuningPucat,
-                      onTap: () {
-                        Bunyi.segerak();
-                        showDialog<void>(context: context, builder: (_) => const _DialogCaraBermain());
-                      },
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const Icon(Icons.help_rounded, size: 24, color: W.dakwat),
-                          const SizedBox(width: 6),
-                          Text('Cara Bermain', style: Fon.rumi(19, w: FontWeight.w800)),
-                        ],
-                      ),
-                    ),
-                  ],
+                Timbul(
+                  key: const ValueKey('butang_cara_bermain'),
+                  width: 200,
+                  height: 48,
+                  radius: 16,
+                  warna: W.kuningPucat,
+                  onTap: () {
+                    Bunyi.segerak();
+                    showDialog<void>(context: context, builder: (_) => const _DialogCaraBermain());
+                  },
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Icons.help_rounded, size: 24, color: W.dakwat),
+                      const SizedBox(width: 6),
+                      Text('Cara Bermain', style: Fon.rumi(19, w: FontWeight.w800)),
+                    ],
+                  ),
                 ),
                 if (cikgu) ...[
                   const SizedBox(height: 12),

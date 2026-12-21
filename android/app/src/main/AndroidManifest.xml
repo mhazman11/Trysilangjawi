@@ -1,4 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Bunyi widget Eja Jawi pada Android 17 ke atas. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
     <application
         android:label="silangjawi"
         android:name="${applicationName}"
@@ -28,14 +31,22 @@
         <receiver
             android:name=".PerkataanWidget"
             android:exported="false"
-            android:label="Perkataan Jawi Hari Ini">
+            android:label="@string/widget_eja_nama">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_perkataan_info" />
+                android:resource="@xml/widget_eja_info" />
         </receiver>
+        <service
+            android:name=".SenaraiEjaService"
+            android:exported="false"
+            android:permission="android.permission.BIND_REMOTEVIEWS" />
+        <service
+            android:name=".BunyiEjaService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data

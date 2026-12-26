@@ -1,0 +1,80 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "bilik": {
+      "$kod": {
+        ".write": "auth != null && !newData.exists() && (data.child('info/ketua').val() === auth.uid || data.child('info/dicipta').val() < now - 10800000)",
+        "info": {
+          ".read": "auth != null",
+          ".write": "auth != null && $kod.matches(/^[0-9][0-9][0-9][0-9]$/) && !data.exists() && newData.child('ketua').val() === auth.uid && newData.child('status').val() === 'lobi' && newData.child('dicipta').val() === now",
+          ".validate": "newData.hasChildren(['ketua', 'status', 'benih', 'mula', 'dicipta'])",
+          "ketua": {
+            ".write": "auth != null && newData.val() === auth.uid && root.child('bilik').child($kod).child('pemain').child(auth.uid).exists() && (!root.child('bilik').child($kod).child('pemain').child(data.val()).exists() || root.child('bilik').child($kod).child('pemain').child(data.val()).child('putus').val() === true)",
+            ".validate": "newData.isString()"
+          },
+          "status": {
+            ".write": "auth != null && ((data.val() === 'lobi' && newData.val() === 'main' && data.parent().child('ketua').val() === auth.uid && newData.parent().child('mula').val() === now) || (data.val() === 'main' && newData.val() === 'lobi' && now > data.parent().child('mula').val() + 183000))",
+            ".validate": "newData.val() === 'lobi' || newData.val() === 'main'"
+          },
+          "benih": {
+            ".write": "auth != null && data.parent().child('ketua').val() === auth.uid && data.parent().child('status').val() === 'lobi'",
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "mula": {
+            ".write": "auth != null && data.parent().child('ketua').val() === auth.uid && data.parent().child('status').val() === 'lobi' && newData.val() === now",
+            ".validate": "newData.isNumber()"
+          },
+          "dicipta": { ".validate": "newData.isNumber()" },
+          "$lain": { ".validate": false }
+        },
+        "pemain": {
+          ".read": "auth != null && data.child(auth.uid).exists()",
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && (!newData.exists() || data.exists() || root.child('bilik').child($kod).child('info/status').val() === 'lobi')",
+            ".validate": "newData.hasChildren(['nama', 'watak', 'sedia', 'putus', 'masuk'])",
+            "nama": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 48" },
+            "watak": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 10" },
+            "sedia": { ".validate": "newData.isBoolean()" },
+            "putus": { ".validate": "newData.isBoolean()" },
+            "masuk": { ".validate": "newData.val() === now || newData.val() === data.val()" },
+            "$lain": { ".validate": false }
+          }
+        },
+        "gerak": {
+          ".read": "auth != null && root.child('bilik').child($kod).child('pemain').child(auth.uid).exists()",
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && (!newData.exists() || root.child('bilik').child($kod).child('pemain').child($uid).exists())",
+            ".validate": "newData.hasChildren(['x', 'y'])",
+            "x": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 960" },
+            "y": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 540" },
+            "$lain": { ".validate": false }
+          }
+        },
+        "sapa": {
+          ".read": "auth != null && root.child('bilik').child($kod).child('pemain').child(auth.uid).exists()",
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && (!newData.exists() || root.child('bilik').child($kod).child('pemain').child($uid).exists())",
+            ".validate": "newData.hasChildren(['k', 't'])",
+            "k": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 10" },
+            "t": { ".validate": "newData.val() === now" },
+            "$lain": { ".validate": false }
+          }
+        },
+        "markah": {
+          ".read": "auth != null && root.child('bilik').child($kod).child('pemain').child(auth.uid).exists()",
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && newData.exists() && root.child('bilik').child($kod).child('pemain').child($uid).exists() && now > root.child('bilik').child($kod).child('info/mula').val() + 5000 && now < root.child('bilik').child($kod).child('info/mula').val() + 240000",
+            ".validate": "newData.hasChildren(['g', 'm', 'p', 'b']) && newData.child('g').val() === root.child('bilik').child($kod).child('info/benih').val() && newData.child('m').val() <= newData.child('p').val() * 150 && newData.child('b').val() <= newData.child('p').val() && newData.child('p').val() <= (now - root.child('bilik').child($kod).child('info/mula').val()) / 1000 && (data.child('g').val() !== newData.child('g').val() || newData.child('m').val() >= data.child('m').val())",
+            "g": { ".validate": "newData.isNumber()" },
+            "m": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+            "p": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+            "b": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+            "$lain": { ".validate": false }
+          }
+        },
+        "$lain": { ".validate": false }
+      }
+    }
+  }
+}

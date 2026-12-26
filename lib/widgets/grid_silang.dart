@@ -22,6 +22,7 @@ class GridSilang extends StatelessWidget {
     this.tinggiMaks = 360,
     this.tutup = const {},
     this.gayaTutup = GayaTutup.kabus,
+    this.gayaPetak = const {},
   });
 
   final Susunan susunan;
@@ -36,6 +37,9 @@ class GridSilang extends StatelessWidget {
   /// Ketik untuk lap.
   final Set<Sel> tutup;
   final GayaTutup gayaTutup;
+
+  /// Gaya khas bagi petak tertentu (Multiplayer mencampurkan cabaran).
+  final Map<Sel, GayaTutup> gayaPetak;
 
   double get saiz {
     final a = lebarMaks / susunan.lajur, b = tinggiMaks / susunan.baris;
@@ -73,6 +77,7 @@ class GridSilang extends StatelessWidget {
     final huruf = isian[sel];
     final no = susunan.nombor[sel];
     final ditutup = tutup.contains(sel);
+    final gayaTutup = gayaPetak[sel] ?? this.gayaTutup;
 
     final Color latar;
     if (isSalah) {
@@ -200,6 +205,7 @@ class PapanHuruf extends StatelessWidget {
     this.pecah = const {},
     this.disambar = const {},
     this.gayaHalang = GayaHalang.ais,
+    this.gayaKekunci = const {},
   });
 
   final List<String> huruf;
@@ -220,9 +226,12 @@ class PapanHuruf extends StatelessWidget {
   /// Rupa huruf dalam [beku].
   final GayaHalang gayaHalang;
 
+  /// Gaya khas bagi huruf tertentu (Multiplayer mencampurkan cabaran).
+  final Map<String, GayaHalang> gayaKekunci;
+
   @override
   Widget build(BuildContext context) {
-    final namaHalang = switch (gayaHalang) {
+    String namaHalang(String h) => switch (gayaKekunci[h] ?? gayaHalang) {
       GayaHalang.ais => 'beku',
       GayaHalang.rosak => 'rosak',
       GayaHalang.pasir => 'tertimbus pasir',
@@ -245,7 +254,7 @@ class PapanHuruf extends StatelessWidget {
                 beku: beku[h],
                 pecah: pecah.contains(h),
                 disambar: disambar.contains(h),
-                gaya: gayaHalang,
+                gaya: gayaKekunci[h] ?? gayaHalang,
                 child: Timbul(
                   key: ValueKey('kekunci_$h'),
                   width: saiz,
@@ -258,7 +267,7 @@ class PapanHuruf extends StatelessWidget {
                       ? const Color(0xFF2E2648)
                       : (disorot.contains(h) ? W.kuningMuda : W.krimPutih),
                   label: beku.containsKey(h)
-                      ? 'Huruf $h $namaHalang, ketuk ${beku[h]} kali lagi'
+                      ? 'Huruf $h ${namaHalang(h)}, ketuk ${beku[h]} kali lagi'
                       : (disambar.contains(h) ? 'Huruf $h disambar petir, jawab kuiz' : 'Huruf $h'),
                   onTap: () => onHuruf(h),
                   child: Text(h,

@@ -11,6 +11,7 @@ import '../widgets/watak_perempuan.dart';
 import 'bab.dart';
 import 'papan_markah.dart';
 import 'masuk_cikgu.dart';
+import 'multi_bilik.dart';
 import 'profil.dart';
 import 'profil_saya.dart';
 import 'tetapan.dart';
@@ -223,24 +224,31 @@ class SkrinHome extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 14),
-                Timbul(
-                  key: const ValueKey('butang_cara_bermain'),
-                  width: 200,
-                  height: 48,
-                  radius: 16,
-                  warna: W.kuningPucat,
-                  onTap: () {
-                    Bunyi.segerak();
-                    showDialog<void>(context: context, builder: (_) => const _DialogCaraBermain());
-                  },
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(Icons.help_rounded, size: 24, color: W.dakwat),
-                      const SizedBox(width: 6),
-                      Text('Cara Bermain', style: Fon.rumi(19, w: FontWeight.w800)),
-                    ],
-                  ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Timbul(
+                      key: const ValueKey('butang_multiplayer'),
+                      width: 230,
+                      height: 54,
+                      radius: 18,
+                      warna: W.ungu,
+                      onTap: () {
+                        Bunyi.segerak();
+                        pergi(context, const SkrinMultiBilik());
+                      },
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(Icons.groups_rounded, size: 30, color: Colors.white),
+                          const SizedBox(width: 8),
+                          Text('Multiplayer', style: Fon.rumi(22, w: FontWeight.w800, c: Colors.white)),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 22),
+                    _butangCara(context),
+                  ],
                 ),
                 if (cikgu) ...[
                   const SizedBox(height: 12),
@@ -255,6 +263,40 @@ class SkrinHome extends StatelessWidget {
               ],
             ),
           ),
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 10,
+            child: Center(
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 3),
+                decoration: BoxDecoration(color: W.krim.withValues(alpha: 0.95), borderRadius: BorderRadius.circular(99)),
+                child: Text('Rujukan daripada Buku Teks Jawi dan Khat darjah 3 JAKIM.', style: Fon.rumi(14)),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _butangCara(BuildContext context) {
+    return Timbul(
+      key: const ValueKey('butang_cara_bermain'),
+      width: 210,
+      height: 54,
+      radius: 18,
+      warna: W.kuningPucat,
+      onTap: () {
+        Bunyi.segerak();
+        showDialog<void>(context: context, builder: (_) => const _DialogCaraBermain());
+      },
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(Icons.help_rounded, size: 24, color: W.dakwat),
+          const SizedBox(width: 6),
+          Text('Cara Bermain', style: Fon.rumi(19, w: FontWeight.w800)),
         ],
       ),
     );

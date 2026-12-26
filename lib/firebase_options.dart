@@ -21,6 +21,7 @@ class KonfigFirebase {
     appId: '1:63458618180:web:49074e46d0332d6c5dc511',
     messagingSenderId: '63458618180',
     projectId: 'silangjawi-8d4f1',
+    databaseURL: 'https://silangjawi-8d4f1-default-rtdb.asia-southeast1.firebasedatabase.app',
     authDomain: 'silangjawi-8d4f1.firebaseapp.com',
     storageBucket: 'silangjawi-8d4f1.firebasestorage.app',
   );
@@ -30,6 +31,7 @@ class KonfigFirebase {
     appId: '1:63458618180:android:c2d2bb834d48d28c5dc511',
     messagingSenderId: '63458618180',
     projectId: 'silangjawi-8d4f1',
+    databaseURL: 'https://silangjawi-8d4f1-default-rtdb.asia-southeast1.firebasedatabase.app',
     storageBucket: 'silangjawi-8d4f1.firebasestorage.app',
   );
 
